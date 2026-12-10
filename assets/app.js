@@ -2,7 +2,7 @@ const SITE = {
   name: "Scriptize",
   line: "systems / rust / bots / thoughts / etc.",
   profileImage: "/images/sitepfp.jpg",
-  bio: "I like building things that make my cortisol high but my dopamine higher. Bots, systems, tools, and projects that force me to learn what is actually happening underneath. I’m drawn to Rust, lower-level programming, learning about markets, and seeing people use stuff I worked on.",
+  bio: "I like building things that make my cortisol high but my dopamine higher. Bots, systems, and tools that force me to learn what’s happening underneath. I’m drawn to Rust, low-level programming, and how markets work.",
   links: [
     ["github", "https://github.com/Scriptize"],
     ["email", "mailto:djb659@nyu.edu"],
@@ -188,7 +188,7 @@ function identityStrip() {
         <p class="small prompt">~/profile</p>
         <h2>${SITE.name}</h2>
         <p class="identity-role">"Rust or bust." - someone, somewhere (it's catchy) </p>
-        <p>${SITE.bio}</p>
+        <p class="identity-bio">${SITE.bio}</p>
       </div>
     </section>
   `;
