@@ -439,13 +439,14 @@ function homePage() {
 
   return layout(`
     ${identityStrip()}
+
+    ${renderFeaturedCarousel(featured)}
+
     <section class="hero">
       <p class="prompt">~/index</p>
       <h1>posts first. projects second. everything else is evidence.</h1>
       <p>Things I’ve written, things I’ve built, and things I understand a little better after trying to explain them here.</p>
     </section>
-
-    ${renderFeaturedCarousel(featured)}
 
     ${sectionList("main", "recent writing", latest)}
     ${renderExploreSection()}
