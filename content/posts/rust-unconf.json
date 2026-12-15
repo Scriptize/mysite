@@ -1,0 +1,83 @@
+{
+  "title": "Rust NYC: Unconf 2026",
+  "slug": "rust-unconf",
+  "collection": "posts",
+  "type": "post",
+  "date": "2026-12-15",
+  "status": "unconf",
+  "summary": "Apparently unconference is a word(?)",
+  "tags": [
+    "rust",
+    "unconf",
+    "conf",
+    "doom"
+  ],
+  "icon": "/images/post-icons/default.svg",
+  "heroImage": "",
+  "placements": [
+    "posts"
+  ],
+  "featured": false,
+  "badge": "new",
+  "sections": [
+    {
+      "type": "text",
+      "heading": "Rust or Bust",
+      "body": "This was actually a really cool event, although I couldn't make all the talks there were a couple that I definitely had to sit in on."
+    },
+    {
+      "type": "image",
+      "src": "/images/posts/rustunconf.jpg",
+      "alt": "",
+      "caption": ""
+    },
+    {
+      "type": "text",
+      "heading": "",
+      "body": "There was a senior engineer at this crypto infra company called [Helius](https://www.helius.dev/) where his role was kind of creating 0 to 1's in terms of research and development whereas his team scales up the work he does. "
+    },
+    {
+      "type": "image",
+      "src": "/images/posts/asyncio.png",
+      "alt": "",
+      "caption": ""
+    },
+    {
+      "type": "text",
+      "heading": "",
+      "body": "His talk was about high performance Rust and  Async IO and why his company actually `doesn't use Tokio` (I should probably add bolding for text instead of code blocks lol).\n\nI've actually noticed that a lot of performance content (from what I've seen) around Rust mentions why it isn't used which is interesting. Maybe knowing when not to use something is better than knowing the opposite. \n\nIn a quick conversation before his presentation we talked a bit about the bottlenecks he's taken a look at and mentioned how [context switching](https://en.wikipedia.org/wiki/Context_switch)  absolutely destroyed performance. When I mentioned that Tokio supported a single threaded runtime, he agreed while that my intuition was right, his team actually went with a Linux API I was unfamilair with: `io_uring`."
+    },
+    {
+      "type": "text",
+      "heading": "Readiness vs Completion Based",
+      "body": "From my understanding, io_uring implements a completion based I/O model, where the kernel can tell u when stuff is ready based on a completion queue. In my mental model its kind of like an OS level webook but for I/O.\n"
+    },
+    {
+      "type": "image",
+      "src": "/images/posts/iouring.png",
+      "alt": "",
+      "caption": ""
+    },
+    {
+      "type": "text",
+      "heading": "",
+      "body": "And a cool benefit Connor (the Helius engineer) mentioned was that because of the way memory is shared between the submission/completion queues and the kernel, syscalls and I/O requests can be batched together. \n\nHe thought of it like a \"kernel-native\" async runtime where the shared ecosystem with the kernel buys you lots of benefits. Imagine Tokio invoking 100 syscalls individually vs batching all of them togther and the performance that buys you.\n\nI've seriously gotta dig into Linux more man."
+    },
+    {
+      "type": "text",
+      "heading": "DOOM in Rust",
+      "body": "Wish I had pictures for this but there was this really cool talk by [Ben Striegel](https://rust-lang.org/governance/people/bstrie/) where he showed about how easy it was to \"hack\" the Rust compiler. He had this cool demo where he pulled a Rust toolchain including the standard library straight from GitHub and changed some math constants before compiling and running DOOM. Safe to the say the game was visually unplayable. Turns out pi is a pretty imporatant number."
+    },
+    {
+      "type": "image",
+      "src": "/images/posts/rustid.png",
+      "alt": "",
+      "caption": ""
+    },
+    {
+      "type": "text",
+      "heading": "",
+      "body": "Will def be tapping into next event 🦀"
+    }
+  ]
+}
