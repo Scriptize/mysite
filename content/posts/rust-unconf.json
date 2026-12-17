@@ -50,7 +50,7 @@
     {
       "type": "text",
       "heading": "Readiness vs Completion Based",
-      "body": "From my understanding, io_uring implements a completion based I/O model, where the kernel can tell u when stuff is ready based on a completion queue. In my mental model its kind of like an OS level webook but for I/O.\n"
+      "body": "From my understanding, io_uring implements a completion-based I/O model, where instead of the kernel notifying you when an I/O operation can be performed, it notifies you when the requested operation has been completed. In my mental model, it's kind of like an OS-level webhook but for I/O.\n"
     },
     {
       "type": "image",
@@ -61,7 +61,7 @@
     {
       "type": "text",
       "heading": "",
-      "body": "And a cool benefit Connor (the Helius engineer) mentioned was that because of the way memory is shared between the submission/completion queues and the kernel, syscalls and I/O requests can be batched together. \n\nHe thought of it like a \"kernel-native\" async runtime where the shared ecosystem with the kernel buys you lots of benefits. Imagine Tokio invoking 100 syscalls individually vs batching all of them togther and the performance that buys you.\n\nI've seriously gotta dig into Linux more man."
+      "body": "And a cool benefit Connor (the Helius engineer) mentioned was that because of the way memory is shared between the submission/completion queues and the kernel, syscalls and I/O requests can be batched together. \n\nHe thought of it like a \"kernel-native\" async runtime where the shared ecosystem with the kernel buys you lots of benefits. Imagine having to issue 100 separate syscalls versus being able to submit a batch of 100 I/O requests through a shared queue.\n\nI've seriously gotta dig into Linux more man."
     },
     {
       "type": "text",
