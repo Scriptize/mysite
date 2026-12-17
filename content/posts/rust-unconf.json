@@ -66,7 +66,7 @@
     {
       "type": "text",
       "heading": "DOOM in Rust",
-      "body": "Wish I had pictures for this but there was this really cool talk by [Ben Striegel](https://rust-lang.org/governance/people/bstrie/) where he showed about how easy it was to \"hack\" the Rust compiler. He had this cool demo where he pulled a Rust toolchain including the standard library straight from GitHub and changed some math constants before compiling and running DOOM. Safe to the say the game was visually unplayable. Turns out pi is a pretty imporatant number."
+      "body": "Wish I had pictures for this but there was this really cool talk by [Ben Striegel](https://rust-lang.org/governance/people/bstrie/) where he showed about how easy it was to \"hack\" the Rust compiler. He had this cool demo where he pulled a Rust toolchain including the standard library straight from GitHub and changed some math constants before compiling and running DOOM. Safe to say the game was visually unplayable. Turns out pi is a pretty imporatant number."
     },
     {
       "type": "image",
