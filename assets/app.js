@@ -572,6 +572,8 @@ function notFoundPage() {
       <p class="small prompt">404</p>
       <h1>file not found.</h1>
       <p>Either this page moved, never existed, or is still sitting in a notes file somewhere.</p>
+      <p>But don't worry, here's a picture of Bailey in a Yankee cap!</p>
+      <img class="not-found-photo" src="/images/bailey-yankees.webp" alt="Bailey wearing a New York Yankees cap" width="660" height="881" />
       <a class="inline-link" href="/" data-link>back home</a>
     </section>
   `);

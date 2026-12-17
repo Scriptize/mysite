@@ -319,6 +319,15 @@ main { padding: 42px 0; }
 .status-grid span { color: var(--faint); }
 
 .page-title { margin-bottom: 34px; }
+
+.not-found-photo {
+  display: block;
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+  margin: 14px 0 8px;
+  border: 1px solid var(--line);
+}
 .search, .field, .studio-panel input, .studio-panel select, .studio-panel textarea {
   width: 100%;
   border: 0;
