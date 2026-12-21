@@ -30,6 +30,17 @@
       "type": "text",
       "heading": "",
       "body": "This the the [Coffee Croissant Donut](https://parisbaguette.com/product/coffee-croissant-donut/) from Paris Baguette. That is all."
+    },
+    {
+      "type": "image",
+      "src": "/images/posts/glizzymobile.jpg",
+      "alt": "",
+      "caption": ""
+    },
+    {
+      "type": "text",
+      "heading": "",
+      "body": "This is the glizzymobile; the pinnacle of modern personal transportation."
     }
   ]
 }
