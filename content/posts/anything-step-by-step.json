@@ -16,7 +16,6 @@
   "heroImage": "",
   "placements": [
     "posts",
-    "projects",
     "retrospectives"
   ],
   "featured": false,
