@@ -19,7 +19,7 @@ const COLLECTIONS = {
   work: { label: "work", singular: "work" }
 };
 
-const nav = ["posts", "projects", "retrospectives", "features", "thoughts", "work"];
+const nav = ["posts", "projects", "retrospectives", "features", "thoughts", "work", "resources"];
 const content = window.SITE_CONTENT || { collections: {}, all: [] };
 
 const BADGES = {
@@ -222,6 +222,84 @@ function sectionList(label, title, items, empty = "nothing here yet") {
   `;
 }
 
+const RESOURCE_TYPES = { article: "articles", site: "sites", video: "videos", paper: "papers" };
+
+function resourceEntries() {
+  return (content.resources?.entries || []).filter(item =>
+    Object.hasOwn(RESOURCE_TYPES, item.type) && resourceHost(item.url)
+  );
+}
+
+function resourceHost(url) {
+  try {
+    const parsed = new URL(url);
+    return /^https?:\/\//i.test(url) && ["http:", "https:"].includes(parsed.protocol)
+      && !parsed.username && !parsed.password ? parsed.hostname : "";
+  } catch {
+    return "";
+  }
+}
+
+function resourceRow(item) {
+  const host = resourceHost(item.url);
+  return `
+    <article class="resource-row">
+      <div class="resource-kind">${escapeHtml(item.type)}</div>
+      <div class="resource-copy">
+        <h2><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)} <span aria-hidden="true">↗</span></a></h2>
+        <div class="resource-source">${escapeHtml(host)}${item.author ? ` · ${escapeHtml(item.author)}` : ""}</div>
+        ${item.description ? `<p>${escapeHtml(item.description)}</p>` : ""}
+        ${item.tags?.length ? `<div class="resource-tags">${item.tags.map(tag => `<span>#${escapeHtml(tag)}</span>`).join("")}</div>` : ""}
+      </div>
+    </article>
+  `;
+}
+
+function resourcesPage() {
+  const config = content.resources || {};
+  const entries = resourceEntries();
+  return layout(`
+    <section class="page-title">
+      <p class="small prompt">~/resources</p>
+      <h1>${escapeHtml(config.title || "resources.")}</h1>
+      ${config.description ? `<p>${escapeHtml(config.description)}</p>` : ""}
+    </section>
+    <div class="resource-controls">
+      <input type="search" class="search" id="resourceSearch" placeholder="grep resources..." aria-label="Search resources" />
+      <div class="resource-filters" aria-label="Filter by resource type">
+        ${[["all", "all"], ...Object.entries(RESOURCE_TYPES)].map(([value, label]) =>
+          `<button type="button" class="btn" data-resource-filter="${value}" aria-pressed="${value === "all"}">${label}</button>`
+        ).join("")}
+      </div>
+    </div>
+    <div class="resource-list" id="resourceListing">${entries.map(resourceRow).join("") || '<div class="empty-state">nothing here yet</div>'}</div>
+  `);
+}
+
+function attachResourceFilters() {
+  const search = $("#resourceSearch");
+  const listing = $("#resourceListing");
+  const filters = [...document.querySelectorAll("[data-resource-filter]")];
+  let type = "all";
+  const entries = resourceEntries();
+
+  function refresh() {
+    const query = search.value.trim().toLowerCase();
+    const matches = entries.filter(item =>
+      (type === "all" || item.type === type) &&
+      [item.title, item.url, item.author, item.description, ...item.tags].join(" ").toLowerCase().includes(query)
+    );
+    listing.innerHTML = matches.map(resourceRow).join("") || '<div class="empty-state">no matches</div>';
+  }
+
+  search.addEventListener("input", refresh);
+  filters.forEach(button => button.addEventListener("click", () => {
+    type = button.dataset.resourceFilter;
+    filters.forEach(filter => filter.setAttribute("aria-pressed", String(filter === button)));
+    refresh();
+  }));
+}
+
 const EXPLORE_SECTIONS = [
   {
     collection: "posts",
@@ -259,6 +337,12 @@ const EXPLORE_SECTIONS = [
     description: "A curated collection of writing worth starting with.",
     icon: "★",
   },
+  {
+    collection: "resources",
+    title: "Resources",
+    description: "Articles, sites, videos, and papers I’ve found interesting.",
+    icon: "↗",
+  },
 ];
 
 function renderExploreSection() {
@@ -272,6 +356,7 @@ function renderExploreSection() {
       <div class="explore-grid">
         ${EXPLORE_SECTIONS.map(section => {
           const count =
+            section.collection === "resources" ? resourceEntries().length :
             section.collection === "features"
               ? getFeaturedItems().length
               : sectionItems(section.collection).length;
@@ -699,6 +784,7 @@ function render() {
   let html;
 
   if (collection === "home") html = homePage();
+  else if (collection === "resources" && !slug) html = resourcesPage();
   else if (COLLECTIONS[collection] && slug) {
     const item = (content.collections[collection] || []).find(x => x.slug === slug);
     html = item ? detailPage(item) : notFoundPage();
@@ -713,6 +799,7 @@ function render() {
     attachFeaturedCarousel();
   }
   if (COLLECTIONS[collection] && !slug) attachSearch(collection);
+  if (collection === "resources" && !slug) attachResourceFilters();
 }
 
 function renderHeading(section) {
@@ -761,3 +848,4 @@ function renderThumbnailCard(item) {
 
 window.addEventListener("popstate", render);
 render();
+

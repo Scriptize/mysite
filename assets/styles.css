@@ -1049,3 +1049,35 @@ html {
     letter-spacing: 0.12em;
     text-transform: uppercase;
 }
+
+
+/* Curated resources */
+.resource-controls { margin-bottom: 26px; }
+.resource-controls .search { margin-bottom: 14px; }
+.resource-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.resource-filters button { font-size: 12px; color: var(--muted); }
+.resource-filters button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--soft); }
+.resource-list { border-top: 1px solid var(--line); }
+.resource-list > .empty-state { border-top: 0; }
+.resource-row { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.resource-kind { color: var(--muted); font-size: 12px; padding-top: 4px; }
+.resource-copy { min-width: 0; overflow-wrap: anywhere; }
+.resource-copy h2 { margin: 0; font-size: 18px; line-height: 1.4; letter-spacing: -.035em; }
+.resource-copy h2 a span { color: var(--accent); font-size: 14px; white-space: nowrap; }
+.resource-source { font-size: 12px; color: var(--muted); margin-top: 5px; }
+.resource-copy p { margin: 12px 0 0; line-height: 1.65; color: var(--body-copy); }
+.resource-tags { display: flex; flex-wrap: wrap; gap: 7px 14px; margin-top: 11px; color: var(--muted); font-size: 12px; }
+.resource-studio .section-editor { margin: 14px 0 20px; }
+.resource-studio textarea { min-height: 100px; }
+.resource-studio .section-tools { margin-bottom: 15px; }
+.resource-studio .section-tools > span:last-child { display: flex; gap: 8px; }
+.resource-studio .section-tools button:disabled { opacity: .35; cursor: default; }
+@media (max-width: 600px) {
+  .resource-row { grid-template-columns: 1fr; gap: 6px; padding: 18px 0; }
+}
+.resource-studio fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.resource-studio-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.resource-studio-heading h2 { margin: 0; font-size: 18px; }
+.resource-studio-heading h2 span { color: var(--muted); font-size: 13px; font-weight: normal; }
+.resource-studio .section-tools > span:first-child { overflow-wrap: anywhere; min-width: 0; }
+.resource-studio .section-tools > span:last-child { flex-shrink: 0; }
