@@ -1,0 +1,67 @@
+{
+  "title": "This Year's Retro",
+  "slug": "this-years-retro",
+  "collection": "posts",
+  "type": "post",
+  "date": "2026-12-30",
+  "status": "retro",
+  "summary": "Reflections on the year",
+  "tags": [
+    "retro",
+    "year",
+    "reflect"
+  ],
+  "icon": "/images/post-icons/default.svg",
+  "heroImage": "",
+  "placements": [
+    "posts",
+    "retrospectives"
+  ],
+  "featured": false,
+  "badge": "new",
+  "sections": [
+    {
+      "type": "text",
+      "heading": "On Becoming ",
+      "body": "I started the year wanting to become a better engineer. Somewhere along the way, I became more interested in figuring out what being a better engineer actually meant to me.\n\nPart of this was discipline and my approach to working and sticking thru problems that just feel boring to do. I've since been mindful to endure through the boredem as its a valuable habit, especially in this climate."
+    },
+    {
+      "type": "image",
+      "src": "/images/posts/kirbysleep.gif",
+      "alt": "",
+      "caption": ""
+    },
+    {
+      "type": "text",
+      "heading": "On Exploration",
+      "body": "Creating and populating this site has also been something really rewarding this year. It was supposed to start off as a portfolio site, (and it is, kinda) but its also become an outlet for throwing all my thoughts down and curating ideas that resonate with me. "
+    },
+    {
+      "type": "image",
+      "src": "/images/site-preview.png",
+      "alt": "",
+      "caption": ""
+    },
+    {
+      "type": "text",
+      "heading": "",
+      "body": "Over several times I've found myself excited write about things that pop up and hopefully this energy pervades throughout other aspects of work i do."
+    },
+    {
+      "type": "text",
+      "heading": "Some Other Stuff",
+      "body": "Tapped into [some events](https://www.meetup.com/rust-nyc/) around the city. You can learn anything you want now, but some insight can only be gained from people sharing real experiences from working their craft "
+    },
+    {
+      "type": "image",
+      "src": "/images/posts/abaileywitdabaggie.png",
+      "alt": "",
+      "caption": ""
+    },
+    {
+      "type": "text",
+      "heading": "",
+      "body": "I'll probably add some more here if anything comes up over the next two weeks"
+    }
+  ]
+}
