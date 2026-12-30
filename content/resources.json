@@ -1,5 +1,57 @@
 {
   "title": "resources.",
   "description": "Articles, sites, videos, and papers I’ve found interesting.",
-  "entries": []
+  "entries": [
+    {
+      "title": "Code Matters: Reflections on Rust in the LLM Age",
+      "url": "https://www.youtube.com/watch?v=5D7QPOIZ7gY",
+      "type": "video",
+      "description": "\"Rust is a tool for building other infrastructure.\"",
+      "author": "Bryan Cantrill",
+      "tags": [
+        "rust",
+        "ai",
+        "abstraction",
+        "complexity"
+      ]
+    },
+    {
+      "title": "Bahaa's Site",
+      "url": "https://bahaatantaoui.com/",
+      "type": "site",
+      "description": "his older site inspired a bit of my design, but his short form content on reels are really good.",
+      "author": "Bahaa Tantaoui",
+      "tags": []
+    },
+    {
+      "title": "CJ's Orderbook Series",
+      "url": "https://www.youtube.com/watch?v=XeLWe0Cx_Lg",
+      "type": "video",
+      "description": "The orginal impl of my orderbook project was largely based on atempting to translate from the C++ here.",
+      "author": "CJ",
+      "tags": [
+        "orderbook",
+        "cpp"
+      ]
+    },
+    {
+      "title": "Coffee Donut",
+      "url": "https://parisbaguette.com/product/coffee-croissant-donut/",
+      "type": "site",
+      "description": "good munchies",
+      "author": "",
+      "tags": []
+    },
+    {
+      "title": "Intro to Async in Rust",
+      "url": "https://ryhl.io/blog/async-what-is-blocking/",
+      "type": "article",
+      "description": "Good intro for async programming and tokio in Rust by the maintainer",
+      "author": "Alice Rhyl",
+      "tags": [
+        "async",
+        "tokio"
+      ]
+    }
+  ]
 }
