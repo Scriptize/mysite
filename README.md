@@ -122,3 +122,10 @@ Output Directory: .
 ```
 
 The local studio is for your computer only. On Vercel, the public site is static.
+
+
+## Resources
+
+Open `http://localhost:5173/studio` and click **resources**. Edit the page title and description, then add links with a title, URL, resource type (article, site, video, paper), optional author/creator, note, and tags. Move links up or down to set their public order, or remove them.
+
+**Save + rebuild** writes `content/resources.json` and regenerates the static site, including `/resources`. Preview locally using **view public page**, then commit and push as usual to publish on Vercel. Resources stay separate from posts, featured writing, and the recent-writing feed.

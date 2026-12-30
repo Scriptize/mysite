@@ -3,6 +3,8 @@ const fs = require("fs");
 const path = require("path");
 const { buildContent, COLLECTIONS } = require("../scripts/build-content.js");
 
+const { readResources, saveResources } = require("../scripts/resources.js");
+
 const ROOT = path.resolve(__dirname, "..");
 const PORT = Number(process.env.PORT || 5173);
 const publicOnly = process.argv.includes("--public-only");
@@ -91,6 +93,21 @@ async function api(req, res, url) {
   if (publicOnly) return sendJson(res, 403, { error: "studio api disabled in public-only mode" });
 
   try {
+    if (req.method === "GET" && url.pathname === "/api/resources") {
+      return sendJson(res, 200, readResources());
+    }
+
+    if (req.method === "POST" && url.pathname === "/api/resources") {
+      let resources;
+      try {
+        resources = saveResources(JSON.parse(await readBody(req)));
+      } catch (error) {
+        return sendJson(res, 400, { error: error.message });
+      }
+      buildContent();
+      return sendJson(res, 200, { ok: true, resources });
+    }
+
     if (req.method === "GET" && url.pathname === "/api/content") {
       return sendJson(res, 200, listContent());
     }
@@ -166,6 +183,10 @@ function serveFile(req, res, url) {
     pathname = "/studio/index.html";
   }
 
+  if (pathname === "/studio/resources" || pathname === "/studio/resources/") {
+    pathname = "/studio/resources.html";
+  }
+
   let filePath = path.join(ROOT, pathname);
   const resolved = path.resolve(filePath);
   if (!resolved.startsWith(ROOT)) return send(res, 403, "forbidden");
@@ -195,3 +216,4 @@ server.listen(PORT, () => {
   console.log(`local site running at http://localhost:${PORT}`);
   if (!publicOnly) console.log(`studio running at http://localhost:${PORT}/studio`);
 });
+

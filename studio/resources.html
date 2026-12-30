@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resources — Studio</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <div>
+          <a href="/" class="site-name">Darren Blaylock</a>
+          <p class="site-line">local writing studio.</p>
+          <div class="route-indicator">studio@local:<span>/studio/resources</span><span class="cursor">_</span></div>
+        </div>
+        <nav class="nav">
+          <a href="/">site</a>
+          <a href="/studio">studio</a>
+          <a href="/studio/resources" class="active" aria-current="page">resources</a>
+        </nav>
+      </header>
+      <main class="resource-studio">
+        <section class="page-title">
+          <p class="small prompt">~/content/resources.json</p>
+          <h1>resources.</h1>
+          <p>Curate the links shown on /resources. The order below is their display order.</p>
+        </section>
+        <form id="resourceForm" class="studio-panel" hidden>
+          <fieldset id="resourceFields">
+            <div class="form-row">
+              <label>page title<input name="title" required /></label>
+              <label>page description<input name="description" /></label>
+            </div>
+            <div class="resource-studio-heading">
+              <h2>links <span id="resourceCount"></span></h2>
+              <button class="btn" type="button" id="addResource">+ add link</button>
+            </div>
+            <div id="resourceEntries"></div>
+            <div class="studio-actions">
+              <button type="submit" class="btn primary">save + rebuild</button>
+              <a class="btn" href="/resources" target="_blank" rel="noopener">view public page ↗</a>
+            </div>
+          </fieldset>
+        </form>
+        <p class="save-status" id="resourceStatus" role="status" aria-live="polite">loading...</p>
+      </main>
+      <footer class="footer">
+        <span>local only</span>
+        <span>save → content/resources.json → git push</span>
+      </footer>
+    </div>
+    <script src="/studio/resources.js"></script>
+  </body>
+</html>
