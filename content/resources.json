@@ -47,7 +47,7 @@
       "url": "https://ryhl.io/blog/async-what-is-blocking/",
       "type": "article",
       "description": "Good intro for async programming and tokio in Rust by the maintainer",
-      "author": "Alice Rhyl",
+      "author": "Alice Ryhl",
       "tags": [
         "async",
         "tokio"
